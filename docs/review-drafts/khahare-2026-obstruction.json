@@ -1,0 +1,21 @@
+{
+  "sourceName": "The Himalayan Times",
+  "sourceUrl": "https://thehimalayantimes.com/nepal/dry-landslide-blocks-narayanghatmuglin-road",
+  "roadSection": "Narayangadh–Mugling near Khahare Khola, near Mugling",
+  "category": "landslide",
+  "updateType": "disruption",
+  "publishedAt": "2026-07-28",
+  "incidentAt": "2026-07-28",
+  "useReviewed": false,
+  "factsReviewed": false,
+  "corridorRelevant": true,
+  "useBasis": "Pending specific permitted-use review and attribution.",
+  "factualBasis": "Source reports morning blockage near Mugling; exact time and location disputed.",
+  "reviewer": "Pending operator review",
+  "location": {
+    "label": "Near Khahare Khola, near Mugling",
+    "precision": "unresolved",
+    "reviewNote": "Named location only; ward differs across reports and coordinates have not been reviewed.",
+    "reviewedBy": "Pending operator review"
+  }
+}

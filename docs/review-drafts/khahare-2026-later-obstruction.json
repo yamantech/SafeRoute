@@ -1,0 +1,22 @@
+{
+  "sourceName": "Ratopati",
+  "sourceUrl": "https://english.ratopati.com/story/72056/dry-landslide-blocks-muglin-narayangadh-road-in-both-directions-again",
+  "roadSection": "Narayangadh–Mugling near Khahare Khola, near Mugling",
+  "category": "landslide",
+  "updateType": "disruption",
+  "publishedAt": "2026-07-28",
+  "incidentAt": "2026-07-28",
+  "useReviewed": false,
+  "factsReviewed": false,
+  "corridorRelevant": true,
+  "useBasis": "Pending specific permitted-use review and attribution.",
+  "factualBasis": "Search-indexed report only; direct page returned 403. Verify independently before review.",
+  "reviewer": "Pending operator review",
+  "location": {
+    "label": "Near Khahare Khola, near Mugling",
+    "precision": "unresolved",
+    "reviewNote": "Named location only; ward differs across reports and coordinates have not been reviewed.",
+    "reviewedBy": "Pending operator review"
+  },
+  "relatedSourceUrl": "https://thehimalayantimes.com/nepal/narayanghatmuglin-road-reopens-after-landslide-traffic-resumes"
+}

@@ -4,6 +4,10 @@ Reviewed 2026-11-01. This is a feasibility review, not a declaration of live cov
 Web-tool retrieval may use indexed/cached representations. It does not establish
 connectivity from the future Node backend, raw response schemas, CORS, or uptime.
 
+Update 2026-11-03: see [Phase 2 source review](phase-2-source-review.md) for
+new Nepal News and official police candidates, current permission gaps, and the
+conditional proof recommendation. No source has been approved by this update.
+
 ## Candidate collection set
 
 Start with one news feed, one official announcement channel, community reports,
@@ -12,6 +16,7 @@ technical gates pass. No external publisher has been contacted or account create
 
 | Candidate | Observed evidence | Access/permission decision | Next gate and fallback |
 | --- | --- | --- | --- |
+| Routine of Nepal Banda (RONB) | Priority early-discovery **candidate**, not an authority: [RONB post](https://www.ronbpost.com/) and its [About page](https://www.ronbpost.com/about/) identify the publisher as Routine of Nepal Pvt. Ltd.; the About page links its [Facebook page](https://www.facebook.com/officialroutineofnepalbanda). Intended categories: closures, landslides, traffic restrictions, accidents, floods and bandha disruptions across Nepal, filtered to the Narayangadh–Mugling pilot. Coverage and timeliness for that corridor are unverified. | Access method, automated collection, retention, display and reuse are **unverified**. The linked Facebook page returned an access-block response; do not bypass it or scrape authenticated/blocked Facebook or Instagram. Website copyright is reserved. Publisher-linked identity is not verification of any claim. | Establish an officially documented API/feed or other permitted method, source-specific terms and limits, permitted attribution and storage, and a real pilot item before implementation. Preserve publisher, original post URL/ID, upstream attribution and times; review uncertainty and source health. See [RONB feasibility](ronb-source-feasibility.md). |
 | Kathmandu Post RSS | [Publisher feed](https://kathmandupost.com/rss) returned readable titles, links, and summaries through web retrieval. [Robots](https://kathmandupost.com/robots.txt) returned no blanket disallow. | Feed availability verified at web-tool level only. Robots is not a reuse license. [Related KDC terms](https://epaper.ekantipur.com/termsofservice) discuss RSS but do not establish SafeRoute's specific storage/redisplay permissions or applicability to this feed. NOT approved for production collection yet. | Confirm applicable feed terms or publisher permission; fetch raw XML from deployment environment; inspect GUID/date fields and conditional-request headers. If unresolved, select another permitted feed; use attributed manual factual notes for evaluation only. |
 | Department of Roads | [Official highway page](https://dor.gov.np/home/page/highway-traffic-updates) is readable and points to highway-status services. | Official provenance, but supported machine endpoint, collection terms, and precise update behavior unverified. | Inspect published interface/terms or obtain permission; start with moderator-entered source links rather than undocumented API scraping. |
 | Traffic Police | [Official website](https://traffic.nepalpolice.gov.np/) timed out in web retrieval. | No live structured announcement feed or automated-use permission established. Candidate alternative to DoR, not an additional launch dependency. | Confirm reachable announcement channel and permitted method; manual references if permitted. |
@@ -65,3 +70,8 @@ This establishes environment DNS failure for these checks, not upstream outages.
 Do not bypass restrictions. Retry from the approved runtime when network access
 works. The guessed Post `/terms-and-conditions` URL was inaccessible; do not treat
 it as an inspected permission document. Web browsing alone is not a backend test.
+
+Update 2026-11-03: [Khahare 28 July 2026 source review](khahare-2026-source-review.md)
+records the reported chronology, discrepancies, inaccessible Ratopati pages,
+DoR history/terms limitations and review-blocked drafts. No additional source is
+approved for automated collection or public reuse by this update.

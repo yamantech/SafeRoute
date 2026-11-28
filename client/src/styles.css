@@ -1,0 +1,111 @@
+/* Hallmark · shape: app screen · theme: approved SafeRoute baseline · signature: corridor map and attributed evidence · scope: app */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, runtime rendering unavailable; kept map failure and evidence states explicit */
+@import "tailwindcss";
+@theme {
+  --color-canvas: #f4f3ef;
+  --color-paper: #fefefd;
+  --color-ink: #25312f;
+  --color-muted: #535e5b;
+  --color-line: #d7dcd7;
+  --color-action: #225b86;
+  --color-warning: #86500f;
+  --color-pilot-road: #175da0;
+  --color-pilot-start: #27643c;
+  --color-pilot-end: #a52f31;
+  --color-type-landslide: #8b4b13;
+  --color-type-flood: #245e80;
+  --color-type-closure: #9c3235;
+  --color-type-accident: #785327;
+  --color-type-other: #4e5c59;
+  --font-sans: system-ui, "Noto Sans Devanagari", sans-serif;
+}
+@layer base {
+  html, body { overflow-x: clip; }
+  body { @apply m-0 bg-canvas font-sans text-base text-ink; }
+  :focus-visible { outline: 3px solid var(--color-action); outline-offset: 3px; }
+  button, a { touch-action: manipulation; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; color: var(--color-muted); background: var(--color-canvas); border-color: var(--color-line); }
+}
+@layer components {
+  .control { @apply inline-flex min-h-11 items-center justify-center rounded border border-line px-3 text-action; }
+  .control:hover, .control[aria-current="page"] { @apply bg-canvas; }
+  .control:active { @apply border-action; }
+  .incident-marker { @apply h-11 w-11 rounded-full border-2 border-warning bg-paper text-xl font-bold text-warning; }
+  .incident-marker[aria-pressed="true"] { @apply border-action text-action; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+/* Match MapLibre's unlayered CSS; layered utilities lose to its relative position. */
+.map-container.maplibregl-map { position: absolute; inset: 0; }
+
+.pilot-map-heading { position: absolute; top: 12px; left: 12px; z-index: 1; display: grid; gap: 4px; padding: 8px; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 4px; }
+.pilot-map-legend { position: absolute; bottom: 60px; left: 16px; max-width: calc(100% - 32px); z-index: 1; padding: 8px 12px; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 4px; font-size: 0.875rem; line-height: 1.35; }
+.pilot-map-legend ul { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0; padding: 0; list-style: none; }
+.pilot-map-legend li { display: flex; align-items: center; gap: 4px; }
+.legend-dot { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; border-radius: 50%; color: var(--color-paper); font-weight: 700; font-size: 0.7rem; }
+.legend-start, .pilot-start { background: var(--color-pilot-start); }
+.legend-end, .pilot-end { background: var(--color-pilot-end); }
+.legend-road { display: inline-block; width: 18px; height: 4px; background: var(--color-pilot-road); }
+.pilot-endpoint { padding: 4px 8px; border: 2px solid var(--color-paper); border-radius: 4px; color: var(--color-paper); font-weight: 700; font-size: 0.75rem; }
+.pilot-map-status { position: absolute; top: 125px; left: 12px; right: 12px; z-index: 1; padding: 8px; background: var(--color-paper); color: var(--color-ink); }
+/* Phase 3: map and evidence remain visible as a single workspace on desktop. */
+.workspace-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 20px; background: var(--color-paper); border-bottom: 1px solid var(--color-line); }
+.coverage-banner { padding: 8px 20px; color: var(--color-muted); border-bottom: 1px solid var(--color-line); }
+.mobile-switch { display: flex; gap: 8px; padding: 12px; }
+.workspace-main { display: grid; flex: 1; }
+.evidence-panel { padding: 20px; background: var(--color-paper); border-right: 1px solid var(--color-line); min-width: 0; }
+.filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.filter-grid label { display: grid; gap: 4px; color: var(--color-muted); font-size: 0.875rem; }
+.filter-grid select { min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--color-muted); border-radius: 4px; background: var(--color-paper); color: var(--color-ink); font-size: 1rem; }
+.state-message { margin: 16px 0; padding: 12px; background: var(--color-canvas); border: 1px solid var(--color-line); }
+.source-note { margin-top: 16px; color: var(--color-muted); font-size: 1rem; }
+.list-count { margin-top: 20px; color: var(--color-muted); font-size: 0.875rem; }
+.observation-list { margin-top: 8px; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
+.observation-list li { border-bottom: 1px solid var(--color-line); }
+.observation-row { display: flex; width: 100%; min-height: 64px; align-items: flex-start; gap: 12px; padding: 12px 8px; text-align: left; }
+.observation-row:hover, .observation-row[aria-pressed="true"] { background: var(--color-canvas); }
+.row-copy { display: grid; flex: 1; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.row-copy span { color: var(--color-muted); font-size: 0.875rem; }
+.type-icon, .legend-observation { display: inline-flex; flex: none; width: 28px; height: 28px; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 4px; background: var(--color-paper); font-weight: 700; }
+.incident-landslide { color: var(--color-type-landslide); }
+.incident-flood { color: var(--color-type-flood); }
+.incident-closure { color: var(--color-type-closure); }
+.incident-accident { color: var(--color-type-accident); }
+.incident-other, .legend-observation { color: var(--color-type-other); }
+.incident-marker { border-color: currentColor; }
+.incident-marker[aria-pressed="true"] { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+.observation-detail { margin-top: 20px; padding: 16px; border: 1px solid var(--color-line); border-radius: 4px; overflow-wrap: anywhere; }
+.detail-notice { margin-top: 12px; padding: 8px; background: var(--color-canvas); }
+.details-grid { display: grid; gap: 8px; margin-top: 16px; }
+.details-grid dt { color: var(--color-muted); font-size: 0.875rem; }
+.details-grid dd { margin: 0; }
+@media (min-width: 768px) {
+  .mobile-switch { display: none; }
+  .workspace-main { grid-template-columns: 24rem minmax(0, 1fr); }
+}
+
+.filter-reset { margin-top: 12px; }
+.map-loading { padding: 20px; color: var(--color-muted); }
+.observation-detail h2 { text-wrap: balance; }
+.observation-detail h2:focus { outline: 3px solid var(--color-action); outline-offset: 3px; }
+.report-page { width: min(100% - 32px, 760px); margin: 24px auto 48px; }
+.report-intro h1 { margin-top: 20px; font-size: 1.5rem; font-weight: 700; }
+.report-intro p, .report-section p { margin-top: 8px; color: var(--color-muted); }
+.report-section { margin-top: 20px; padding: 20px; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 4px; }
+.report-section h2 { font-size: 1.125rem; font-weight: 700; }
+.report-fields { display: grid; gap: 16px; margin-top: 16px; }
+.report-fields label { display: grid; gap: 4px; font-weight: 600; }
+.report-fields label span, .report-fields legend span, .report-fields small { color: var(--color-muted); font-weight: 400; }
+.report-fields input:not([type="checkbox"]), .report-fields textarea, .report-fields select { width: 100%; min-height: 44px; padding: 8px; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-muted); border-radius: 4px; font-weight: 400; }
+.report-fields fieldset { padding: 12px; border: 1px solid var(--color-line); }
+.report-fields legend { padding: 0 4px; font-weight: 600; }
+.coordinate-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.report-fields .checkbox-label { display: flex; align-items: center; min-height: 44px; gap: 8px; }
+.checkbox-label input { width: 20px; height: 20px; }
+.report-fields .report-error { padding: 12px; color: var(--color-type-closure); background: var(--color-canvas); border: 1px solid var(--color-type-closure); }
+.report-fields .report-receipt { padding: 12px; color: var(--color-ink); background: var(--color-canvas); border: 1px solid var(--color-line); }
+.report-submit { justify-self: start; font-weight: 600; }
+.report-map { position: relative; height: 520px; margin-top: 12px; }
+@media (max-width: 420px) { .report-section { padding: 12px; } .report-map { height: 480px; } }
+
+.report-pin { padding: 4px 8px; border: 2px solid var(--color-paper); border-radius: 4px; color: var(--color-paper); background: var(--color-action); font-weight: 700; }

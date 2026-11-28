@@ -6,3 +6,5 @@ dist/
 *.log
 coverage/
 review.local.json
+
+server/.runtime/

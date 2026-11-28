@@ -202,9 +202,11 @@ small permitted source set; validate geolocation and road matching early; delive
 a single permitted-report -> MongoDB -> MapLibre proof before broad expansion;
 test continuously. Ambiguous locations must not become confirmed road hazards.
 
-Only Phase 1 (feasibility, architecture, design baseline, and acceptance documents)
-is currently authorized. No application scaffold exists. Present Phase 1 findings
-for review before Phase 2 or application implementation. The early end-to-end
-proof is specified in `docs/early-proof-of-concept.md`, not yet implemented.
-See `docs/phase-1-findings.md` for evidence, unresolved integration gates, and the
-proposed pilot. Update this checkpoint with later explicit authorization.
+Phase 1 and the Narayangadh–Muglin pilot are approved. The user authorized limited
+Phase 2: minimal TypeScript frontend/backend, development MongoDB configuration,
+MapLibre, one permitted-source observation flow, and focused tests. Continue from
+existing files; do not scaffold again. All other features remain required but are
+outside this implementation slice. BIPAD remains an explicitly unconnected adapter.
+See `docs/phase-2-status.md` for execution evidence and remaining gates. Do not claim
+a working end-to-end proof until real collection, persistence, API retrieval, and
+browser rendering have succeeded. No broader implementation is authorized yet.

@@ -1,0 +1,22 @@
+{
+  "sourceName": "Nepal News",
+  "sourceUrl": "https://english.nepalnews.com/s/nation/traffic-resumes-along-narayanghat-mugling-road-section/",
+  "relatedSourceUrl": "https://english.nepalnews.com/s/nation/narayanghat-mugling-road-obstructed/",
+  "roadSection": "Narayanghat–Mugling near Tuinkhola, Ichchhakamana-5",
+  "category": "landslide",
+  "updateType": "reopening",
+  "publishedAt": "2026-05-08",
+  "incidentAt": "2026-05-08",
+  "useReviewed": false,
+  "factsReviewed": false,
+  "corridorRelevant": true,
+  "useBasis": "Pending review of permitted minimal factual use and attribution; see phase-2-status.md.",
+  "factualBasis": "Nepal News reports resumption after the same obstruction; independent verification remains pending.",
+  "reviewer": "Pending operator review",
+  "location": {
+    "label": "Near Tuinkhola, Ichchhakamana-5, Chitwan",
+    "precision": "unresolved",
+    "reviewNote": "Named place reported by source; coordinates and precise road match not verified.",
+    "reviewedBy": "Pending operator review"
+  }
+}

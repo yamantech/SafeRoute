@@ -88,3 +88,20 @@ one permitted observation -> MongoDB -> read API -> MapLibre vertical slice FIRS
 before full account/reporting/moderation expansion. See early-proof-of-concept.md.
 Test normalization/idempotency, timestamps, and ambiguous-location exclusion in
 that slice, then expand to the remaining roadmap. None of the ten features is cut.
+
+
+## RONB candidate workflow (planning only)
+
+RONB is a priority candidate for early discovery, not an authority or an enabled
+source. The proposed [RONB feasibility and review workflow](ronb-source-feasibility.md)
+requires an approved access method and source-use terms before any integration.
+Treat publisher identity, observation verification, event freshness, operational
+road status and source health as separate dimensions; preserve conflicting claims
+and upstream source lineage. This does not change the currently implemented
+Phase 2 contracts or imply that a RONB adapter or moderation workflow exists.
+
+If separately approved for Phase 5, optional AI-assisted extraction may propose
+structured fields for a human reviewer from content the project is permitted to
+process. The source remains the original evidence; no AI result is an independent
+source, verification, direct road match, or substitute for required moderation.
+AI is optional, not a defense requirement or authorization to implement it now.

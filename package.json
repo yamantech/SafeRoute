@@ -4,9 +4,16 @@
   "engines": {"node": ">=24"},
   "scripts": {
     "dev:client": "npm run dev -w client",
-    "dev:server": "node --env-file-if-exists=.env --watch server/src/index.ts",
+    "dev:server": "SAFEROUTE_DEV=1 node --env-file-if-exists=.env --watch server/src/index.ts",
+    "worker": "node --env-file-if-exists=.env server/src/worker.ts",
+    "test:report-ui": "node --test client/test/report-browser.mjs",
+    "test:ui": "node --test client/test/ui-browser.mjs",
+    "test:reports": "node --env-file-if-exists=.env server/test/report-integration.mjs",
+    "test:e2e": "node --env-file-if-exists=.env server/test/e2e.mjs",
     "collect": "node --env-file-if-exists=.env server/src/collect.ts",
-    "test": "node --test server/test/*.test.ts",
+    "import:manual": "node --env-file-if-exists=.env server/src/manual-import.ts",
+    "db:ping": "node --env-file-if-exists=.env server/src/ping.ts",
+    "test": "node --test server/test/*.test.ts client/test/*.test.ts",
     "check": "tsc --noEmit -p server && tsc --noEmit -p client",
     "build": "npm run check && npm run build -w client"
   },
